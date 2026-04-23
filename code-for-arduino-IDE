@@ -1,6 +1,5 @@
 #include <Servo.h>
 #define xPin A5;
-#define yPin A4;
 
 Servo myservo;
 void setup() {
@@ -12,11 +11,8 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   int xNum = analogRead(A5);
-  int yNum = analogRead(A4);
-
   Serial.print(xNum);
   Serial.print(", ");
-  Serial.println(yNum);
 
   int xservo = map(xNum, 0, 1023, 0, 180);
   myservo.write(xservo);
